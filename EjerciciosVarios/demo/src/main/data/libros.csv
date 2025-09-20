@@ -1,0 +1,11 @@
+isbn,titulo,nroEstante,paginas,precioPorDia,autorId,autorNombre,autorApellido,autorAniosCarrera
+978-987-12345-6-1,El eco del olvido,45,320,2.5,A-101,Ana,Gomez,25
+978-987-12345-6-2,La sombra del tiempo,12,450,3.0,A-102,Pedro,Lopez,10
+978-987-12345-6-3,Caminos cruzados,68,280,1.8,A-103,Maria,Rodriguez,19
+978-987-12345-6-4,El despertar del dragon,23,510,4.2,A-104,Juan,Perez,7
+978-987-12345-6-5,Secretos de la noche,81,390,2.1,A-105,Sofia,Martínez,30
+978-987-12345-6-6,Vientos de cambio,3,250,1.5,A-106,Carlos,Sanchez,14
+978-987-12345-6-7,El susurro del mar,56,410,2.9,A-107,Laura,Fernandez,22
+978-987-12345-6-8,El laberinto de cristal,9,360,2.3,A-108,Javier,Diaz,5
+978-987-12345-6-9,Las estrellas perdidas,72,550,3.8,A-109,Valentina,Torres,16
+978-987-12345-6-10,El enigma de la torre,17,300,1.9,A-110,Alejandro,Ruiz,28

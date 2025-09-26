@@ -10,26 +10,49 @@ import java.util.stream.Collectors;
 import com.edu.frcutn.backend.ecommerce.model.Customer;
 import com.edu.frcutn.backend.ecommerce.model.Order;
 import com.edu.frcutn.backend.ecommerce.model.Product;
+import com.edu.frcutn.backend.ecommerce.repository.OrderRepository;
+
+import jakarta.persistence.EntityManager;
 
 public class EcommerceStatsService {
     
-    public static Order parseOrders(String[] campos) {
-        
-        return new Order(
+    public static void parseOrder(String[] campos, EntityManager em) {
+
+        Order order = new  Order(
             Integer.parseInt(campos[0]),
             LocalDate.parse(campos[1]),
             new Customer(campos[2], campos[3]),
             new Product(campos[4], campos[5], campos[6]),
             Integer.parseInt(campos[7]),
             Double.parseDouble(campos[8]),
-            Double.parseDouble(campos[9]),      
+            Double.parseDouble(campos[9]),
             campos[10],
-            campos[11]
-        );
+            campos[11]);
+
+      
+        em.getTransaction().begin();
+            
+        CustomerService.save(order.getCustomer(), em);
+        ProductService.save(order.getProduct(), em);
+
+        System.out.println(order);
+        System.out.println(em.find(Customer.class, order.getId()));
+        if (em.find(Order.class, order.getId()) == null) {
+            em.persist(order);
+        }
+
+        em.getTransaction().commit();
+
+    }
+    
+    private static List<Order> getOrdersByYear(EntityManager em, int year) {
+        OrderRepository repository = new OrderRepository(em);
+        return repository.findByYear(year);
     }
 
-    public static List<Map.Entry<Customer, Double>> getTop5CustomersBySpending(List<Order> orders, int year) {
-        List<Map.Entry<Customer, Double>> acumSpent = orders.stream()
+    public static List<Map.Entry<Customer, Double>> getTop5CustomersBySpending(EntityManager em, int year) {
+        List<Order> orders = getOrdersByYear(em, year);
+        return orders.stream()
                 .filter(o -> o.getDate().getYear() == year)
                 .collect(
                         Collectors.groupingBy(
@@ -42,10 +65,10 @@ public class EcommerceStatsService {
                 .sorted(Map.Entry.<Customer, Double>comparingByValue().reversed())
                 .limit(5)
                 .toList();
-        return acumSpent;
     }
     
-    public static Map<String, Object> getMostSoldCategory(List<Order> orders, int year) {
+    public static Map<String, Object> getMostSoldCategory(EntityManager em, int year) {
+        List<Order> orders = getOrdersByYear(em, year);
         Map.Entry<String, Integer> accumSoldByQuantity  = orders.stream()
         .filter(o -> o.getDate().getYear() == year)
         .collect(Collectors.groupingBy(
@@ -54,8 +77,8 @@ public class EcommerceStatsService {
         ))
         .entrySet()
         .stream()
-        .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
-        .findFirst().orElse(null);
+        .max(Map.Entry.comparingByValue())
+        .orElse(null);
         
         Map.Entry<String, Double> accumSoldByRevenue = orders.stream()
         .filter(o -> o.getDate().getYear() == year)
@@ -65,49 +88,50 @@ public class EcommerceStatsService {
         ))
         .entrySet()
         .stream()
-        .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
-                .findFirst()
+        .max(Map.Entry.comparingByValue())
         .orElse(null);
         
-        Map<String, Object> results = new HashMap();
+        Map<String, Object> results = new HashMap<>();
         results.put("XCant", accumSoldByQuantity);
         results.put("XRev", accumSoldByRevenue);
 
         return results;
     }
     
-    public static Map<String, Object> getMostSoldProducts(List<Order> orders, int year) {
+    public static Map<String, Object> getMostSoldProducts(EntityManager em, int year) {
+        List<Order> orders = getOrdersByYear(em, year);
         Map.Entry<Product, Integer> accumSoldByQuantity  = orders.stream()
-        .filter(o -> o.getDate().getYear() == year)
+        .filter(o -> o.getDate().getYear() == year && o.isComplited())
         .collect(Collectors.groupingBy(
-            o -> o.getProduct(),
+            Order::getProduct,
             Collectors.summingInt(Order::getQuantity)
         ))
         .entrySet()
         .stream()
-        .sorted(Map.Entry.<Product, Integer>comparingByValue().reversed())
-        .findFirst().orElse(null);
+        .max(Map.Entry.comparingByValue())
+        .orElse(null);
         
         Map.Entry<Product, Double> accumSoldByRevenue = orders.stream()
-        .filter(o -> o.getDate().getYear() == year)
+        .filter(o -> o.getDate().getYear() == year && o.isComplited())
         .collect(Collectors.groupingBy(
-            o -> o.getProduct(),
+            Order::getProduct,
             Collectors.summingDouble(Order::getTotalPrice)
         ))
         .entrySet()
         .stream()
-        .sorted(Map.Entry.<Product, Double>comparingByValue().reversed())
-        .findFirst()
+        .max(Map.Entry.comparingByValue())
         .orElse(null);
         
-        Map<String, Object> results = new HashMap();
+        Map<String, Object> results = new HashMap<String, Object>();
         results.put("XCant", accumSoldByQuantity);
         results.put("XRev", accumSoldByRevenue);
 
         return results;
     }
     
-    public static Map<String, Double> getReturnRateByCategory(List<Order> orders, int year) {
+    public static Map<String, Double> getReturnRateByCategory(EntityManager em, int year) {
+        List<Order> orders = getOrdersByYear(em, year);
+        
         Map<String, Long> returnsXCat = orders.stream()
         .filter(o -> (o.getDate().getYear() == year) && o.isReturned())
         .collect(
@@ -125,7 +149,7 @@ public class EcommerceStatsService {
             )
         );
         
-        Map<String, Double> returnRates = new HashMap();
+        Map<String, Double> returnRates = new HashMap<String, Double>();
 
         ordersXCat.entrySet().stream().forEach(entry -> {
             String cat = entry.getKey();
@@ -136,7 +160,8 @@ public class EcommerceStatsService {
         return returnRates;
     }
     
-    public static Map.Entry<Customer, Double> getCustomerWithLowestReturnRate(List<Order> orders, int year) {
+    public static Map.Entry<Customer, Double> getCustomerWithLowestReturnRate(EntityManager em, int year) {
+        List<Order> orders = getOrdersByYear(em, year);
          Map<Customer, Long> returnsXCostumer = orders.stream()
         .filter(o -> (o.getDate().getYear() == year) && o.isReturned())
         .collect(
@@ -149,7 +174,7 @@ public class EcommerceStatsService {
         .filter(o -> (o.getDate().getYear() == year) && !o.isReturned())
         .collect(
             Collectors.groupingBy(
-                o -> o.getCustomer(),
+                Order::getCustomer,
                 Collectors.counting()
             )
         );
@@ -165,24 +190,22 @@ public class EcommerceStatsService {
         });
 
         return returnRates.entrySet().stream()
-                .sorted(Comparator.comparing(Map.Entry::getValue)).findFirst().orElse(null);
-        
-      
+                .min(Comparator.comparing(Map.Entry::getValue)).orElse(null);
     }
     
-    public static Map<String, Object> getMostUsedPaymentMethod(List<Order> orders, int year) {
+    public static Map<String, Object> getMostUsedPaymentMethod(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
     
-    public static Map<String, Object> getVipCustomer(List<Order> orders, int year) {
+    public static Map<String, Object> getVipCustomer(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
     
-    public static Map<String, Double> getCustomerSpendingEvolution(List<Order> orders, String customerId, int year) {
+    public static Map<String, Double> getCustomerSpendingEvolution(String customerId, int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
     
-    public static List<Order> filterOrdersByCategory(List<Order> orders, String category, int year) {
+    public static List<Order> filterOrdersByCategory(String category, int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
 }

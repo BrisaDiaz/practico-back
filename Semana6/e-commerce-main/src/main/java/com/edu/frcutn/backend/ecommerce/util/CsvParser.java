@@ -1,26 +1,27 @@
 package com.edu.frcutn.backend.ecommerce.util;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
-import com.edu.frcutn.backend.ecommerce.model.Order;
 import com.edu.frcutn.backend.ecommerce.service.EcommerceStatsService;
+
+import jakarta.persistence.EntityManager;
 
 public class CsvParser {
     
-    public static List<Order> parseOrders() {
+    public static void parseOrders(EntityManager em) {
         Path path = Path.of("src/main/resources/files/orders.csv");
         try {
-            return Files.lines(path)
-            .map(line -> line.split(","))
+
+            Files.lines(path)
             .skip(1)
-            .map(EcommerceStatsService::parseOrders)
-            .toList();
-        } catch (Exception e) {
+            .limit(1000)
+            .map(line -> line.split(","))
+            .forEach(line -> EcommerceStatsService.parseOrder(line, em));
+        } catch (IOException e) {
             e.printStackTrace();
         }
-        return null;
     }
     
 }

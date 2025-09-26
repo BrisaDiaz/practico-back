@@ -1,0 +1,12 @@
+com\edu\frcutn\backend\ecommerce\util\CsvParser.class
+com\edu\frcutn\backend\ecommerce\service\EcommerceStatsService.class
+com\edu\frcutn\backend\ecommerce\repository\OrderRepository.class
+com\edu\frcutn\backend\ecommerce\repository\ProductRepository.class
+com\edu\frcutn\backend\ecommerce\model\Product.class
+com\edu\frcutn\backend\ecommerce\service\CustomerService.class
+com\edu\frcutn\backend\ecommerce\model\Customer.class
+com\edu\frcutn\backend\ecommerce\model\Order.class
+com\edu\frcutn\backend\ecommerce\repository\CustomerRepository.class
+com\edu\frcutn\backend\ecommerce\repository\SimpleRepository.class
+com\edu\frcutn\backend\ecommerce\service\ProductService.class
+com\edu\frcutn\backend\ecommerce\MenuApp.class

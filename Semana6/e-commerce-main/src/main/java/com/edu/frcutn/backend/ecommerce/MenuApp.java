@@ -6,27 +6,33 @@ import java.util.Map.Entry;
 import java.util.Scanner;
 
 import com.edu.frcutn.backend.ecommerce.model.Customer;
-import com.edu.frcutn.backend.ecommerce.model.Order;
 import com.edu.frcutn.backend.ecommerce.model.Product;
 import com.edu.frcutn.backend.ecommerce.service.EcommerceStatsService;
 import com.edu.frcutn.backend.ecommerce.util.CsvParser;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.Persistence;
+
 public class MenuApp {
     
     private static final Scanner scanner = new Scanner(System.in);
-    private static List<Order> orders;
+    private static EntityManager em;
     
     public static void main(String[] args) {
-        showMainMenu();
-    }
-    
-    private static void loadOrders() {
-        orders = CsvParser.parseOrders();
+        try {
+            
+            em = Persistence
+            .createEntityManagerFactory("ecommerce-pu")
+            .createEntityManager();
+            CsvParser.parseOrders(em);
+            showMainMenu();
+        } catch (Exception e) {
+        }
+        
     }
     
     private static void showMainMenu() {
         int option;
-        loadOrders();
         do {
             System.out.println("\n=== Menú Principal ===");
             System.out.println("1. Top 5 clientes que más gastaron en un año");
@@ -74,8 +80,9 @@ public class MenuApp {
     
     private static void showTop5Customers(int year) {
         System.out.println("\n======TOP 5 CLIENTES CON MAYOR GASTO TOTAL======");
-        List<Entry<Customer,Double>> top5 = EcommerceStatsService
-                .getTop5CustomersBySpending(orders, year);
+        List<Entry<Customer,Double>> top5;
+        top5 = EcommerceStatsService
+                .getTop5CustomersBySpending(em, year);
 
         for (int i = 0; i < top5.size(); i++) {
             Customer customer = top5.get(i).getKey();
@@ -87,7 +94,7 @@ public class MenuApp {
     }
     
     private static void showCategoriesReport(int year) {
-        Map<String, Object> result = EcommerceStatsService.getMostSoldCategory(orders, year);
+        Map<String, Object> result = EcommerceStatsService.getMostSoldCategory(em, year);
         Map.Entry<String, Integer> byProduct = (Map.Entry<String, Integer>) result.get("XCant");
         Map.Entry<String, Double> byRevenue = (Map.Entry<String, Double>) result.get("XRev");
         
@@ -99,7 +106,7 @@ public class MenuApp {
     }
     
     private static void showProductsReport(int year) {
-        Map<String, Object> result = EcommerceStatsService.getMostSoldProducts(orders, year);
+        Map<String, Object> result = EcommerceStatsService.getMostSoldProducts(em, year);
         Map.Entry<Product, Integer> byProduct = (Map.Entry<Product, Integer>) result.get("XCant");
         Map.Entry<Product, Double> byRevenue = (Map.Entry<Product, Double>) result.get("XRev");
 
@@ -112,7 +119,7 @@ public class MenuApp {
     
     private static void showReturnRatesReport(int year) {
         System.out.println("\n======TASA DE DEVOLUCIONES POR CATEGORÍA======");
-        Map<String, Double> returnRates = EcommerceStatsService.getReturnRateByCategory(orders, year);
+        Map<String, Double> returnRates = EcommerceStatsService.getReturnRateByCategory(em, year);
 
         for (Map.Entry<String, Double> entry : returnRates.entrySet()) {
             System.out.printf("Categoría: %s | Tasa de devoluciones: %.2f%%\n",
@@ -122,7 +129,7 @@ public class MenuApp {
     }
     
     private static void showLowestReturnRateCustomer(int year) {
-        Map.Entry<Customer, Double> result = EcommerceStatsService.getCustomerWithLowestReturnRate(orders, year);
+        Map.Entry<Customer, Double> result = EcommerceStatsService.getCustomerWithLowestReturnRate(em, year);
         
         System.out.println("\n======CLIENTE CON MENOR TASA DE DEVOLUCIONES======");
         System.out.printf("Cliente: %s (ID: %s) | Tasa de devoluciones: %.2f%%\n",

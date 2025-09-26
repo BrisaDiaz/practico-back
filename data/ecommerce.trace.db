@@ -1,0 +1,115 @@
+2025-09-23 23:40:37.575960-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    drop table if exists [*]ORDER cascade "; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    drop table if exists [*]ORDER cascade "; expected "identifier"; SQL statement:
+
+    drop table if exists ORDER cascade  [42001-232]
+2025-09-23 23:40:37.616965-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; expected "identifier"; SQL statement:
+
+    create table ORDER (
+        date date,
+        order_id integer not null,
+        quantity integer,
+        total_price float(53),
+        unit_price float(53),
+        customer_customer_id varchar(255),
+        payment_method varchar(255),
+        product_product_id varchar(255),
+        status varchar(255),
+        primary key (order_id)
+    ) [42001-232]
+2025-09-23 23:40:37.628996-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKpg4dq6e78i96xirqdl76w6wj5 
+       foreign key (customer_customer_id) 
+       references CUSTOMER [42001-232]
+2025-09-23 23:40:37.633966-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKcqemht0smk838yr7x2ci08eph 
+       foreign key (product_product_id) 
+       references PRODUCTS [42001-232]
+2025-09-23 23:41:10.412280-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    drop table if exists [*]ORDER cascade "; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    drop table if exists [*]ORDER cascade "; expected "identifier"; SQL statement:
+
+    drop table if exists ORDER cascade  [42001-232]
+2025-09-23 23:41:10.445607-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; expected "identifier"; SQL statement:
+
+    create table ORDER (
+        date date,
+        order_id integer not null,
+        quantity integer,
+        total_price float(53),
+        unit_price float(53),
+        customer_customer_id varchar(255),
+        payment_method varchar(255),
+        product_product_id varchar(255),
+        status varchar(255),
+        primary key (order_id)
+    ) [42001-232]
+2025-09-23 23:41:10.453602-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKpg4dq6e78i96xirqdl76w6wj5 
+       foreign key (customer_customer_id) 
+       references CUSTOMER [42001-232]
+2025-09-23 23:41:10.457605-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKcqemht0smk838yr7x2ci08eph 
+       foreign key (product_product_id) 
+       references PRODUCTS [42001-232]
+2025-09-23 23:41:15.828200-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "select o1_0.order_id,o1_0.customer_customer_id,o1_0.date,o1_0.payment_method,o1_0.product_product_id,o1_0.quantity,o1_0.status,o1_0.total_price,o1_0.unit_price from [*]ORDER o1_0 where year(o1_0.date)=?"; se esperaba "identifier"
+Syntax error in SQL statement "select o1_0.order_id,o1_0.customer_customer_id,o1_0.date,o1_0.payment_method,o1_0.product_product_id,o1_0.quantity,o1_0.status,o1_0.total_price,o1_0.unit_price from [*]ORDER o1_0 where year(o1_0.date)=?"; expected "identifier"; SQL statement:
+select o1_0.order_id,o1_0.customer_customer_id,o1_0.date,o1_0.payment_method,o1_0.product_product_id,o1_0.quantity,o1_0.status,o1_0.total_price,o1_0.unit_price from ORDER o1_0 where year(o1_0.date)=? [42001-232]
+2025-09-23 23:43:08.453847-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    drop table if exists [*]ORDER cascade "; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    drop table if exists [*]ORDER cascade "; expected "identifier"; SQL statement:
+
+    drop table if exists ORDER cascade  [42001-232]
+2025-09-23 23:43:08.483842-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    create table [*]ORDER (\000d\000a        date date,\000d\000a        order_id integer not null,\000d\000a        quantity integer,\000d\000a        total_price float(53),\000d\000a        unit_price float(53),\000d\000a        customer_customer_id varchar(255),\000d\000a        payment_method varchar(255),\000d\000a        product_product_id varchar(255),\000d\000a        status varchar(255),\000d\000a        primary key (order_id)\000d\000a    )"; expected "identifier"; SQL statement:
+
+    create table ORDER (
+        date date,
+        order_id integer not null,
+        quantity integer,
+        total_price float(53),
+        unit_price float(53),
+        customer_customer_id varchar(255),
+        payment_method varchar(255),
+        product_product_id varchar(255),
+        status varchar(255),
+        primary key (order_id)
+    ) [42001-232]
+2025-09-23 23:43:08.494846-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKpg4dq6e78i96xirqdl76w6wj5 \000d\000a       foreign key (customer_customer_id) \000d\000a       references CUSTOMER"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKpg4dq6e78i96xirqdl76w6wj5 
+       foreign key (customer_customer_id) 
+       references CUSTOMER [42001-232]
+2025-09-23 23:43:08.500845-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; se esperaba "identifier"
+Syntax error in SQL statement "\000d\000a    alter table if exists [*]ORDER \000d\000a       add constraint FKcqemht0smk838yr7x2ci08eph \000d\000a       foreign key (product_product_id) \000d\000a       references PRODUCTS"; expected "identifier"; SQL statement:
+
+    alter table if exists ORDER 
+       add constraint FKcqemht0smk838yr7x2ci08eph 
+       foreign key (product_product_id) 
+       references PRODUCTS [42001-232]

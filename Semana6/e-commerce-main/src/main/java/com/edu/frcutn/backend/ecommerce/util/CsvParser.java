@@ -23,5 +23,4 @@ public class CsvParser {
             e.printStackTrace();
         }
     }
-    
 }

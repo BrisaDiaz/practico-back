@@ -24,9 +24,11 @@ public class MenuApp {
             em = Persistence
             .createEntityManagerFactory("ecommerce-pu")
             .createEntityManager();
+            
             CsvParser.parseOrders(em);
             showMainMenu();
         } catch (Exception e) {
+            e.printStackTrace();
         }
         
     }

@@ -1,42 +1,38 @@
 package com.edu.frcutn.backend.ecommerce.repository;
 
-import com.edu.frcutn.backend.ecommerce.model.Customer;
+import com.edu.frcutn.backend.ecommerce.model.Product;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
-public class ProductRepository implements SimpleRepository {
+public class ProductRepository implements SimpleRepository<Product> {
     private final EntityManager em;
 
-    
     public ProductRepository(EntityManager em) {
         this.em = em;
     }
 
-    @Override
-    public void save(Object entity) {
-        // EntityTransaction transaction = em.getTransaction();
+    public void save(Product entity) {
+        EntityTransaction transaction = em.getTransaction();
         try {
-            // em.getTransaction().begin();
+            em.getTransaction().begin();
             em.persist(entity);
-            // em.getTransaction().commit();
+            em.getTransaction().commit();
         } catch (Exception e) {
             e.printStackTrace();
 
-            // if (transaction.isActive()) {
-            //     transaction.rollback();
-            // }
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
         }
     }
 
-    @Override
-    public Customer findById(Object id) {
-        return em.find(Customer.class, id);
+    public Product findById(Object id) {
+        return em.find(Product.class, id);
     }
-    
-    @Override
-    public void delete(Object entity) {
-         EntityTransaction transaction = em.getTransaction();
+
+    public void delete(Product entity) {
+        EntityTransaction transaction = em.getTransaction();
         try {
             em.getTransaction().begin();
             em.remove(entity);
@@ -50,9 +46,9 @@ public class ProductRepository implements SimpleRepository {
         }
     };
 
-    @Override
-    public void update(Object entity) {
+    public Product update(Product entity) {
         EntityTransaction transaction = em.getTransaction();
+        Product updatedProduct = null;
         try {
             em.getTransaction().begin();
             em.merge(entity);
@@ -63,6 +59,8 @@ public class ProductRepository implements SimpleRepository {
             if (transaction.isActive()) {
                 transaction.rollback();
             }
+        } finally {
+            return updatedProduct;
         }
     };
 }

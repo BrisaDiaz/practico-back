@@ -63,7 +63,7 @@ public class MenuApp {
                     case 8 -> {
                     }
                     case 9, 0 -> System.out.println("Saliendo de la aplicación. ¡Hasta luego!");
-                       
+
                     default -> System.out.println("Opción no válida. Intente de nuevo.");
                 }
             } catch (Exception e) {
@@ -74,12 +74,12 @@ public class MenuApp {
 
         } while (option != 0);
     }
-    
+
     private static int selectYear() {
         System.out.print("Ingrese el año (YYYY): ");
         return scanner.nextInt();
     }
-    
+
     private static void showTop5Customers(int year) {
         System.out.println("\n======TOP 5 CLIENTES CON MAYOR GASTO TOTAL======");
         List<Entry<Customer,Double>> top5;
@@ -89,24 +89,23 @@ public class MenuApp {
         for (int i = 0; i < top5.size(); i++) {
             Customer customer = top5.get(i).getKey();
             Double totalSpent = top5.get(i).getValue();
-            
             System.out.printf("%d.Cliente: %s (ID: %s) - Total Gastado: $%.2f\n",
                 i + 1, customer.getName(), customer.getId(), totalSpent);
         }
     }
-    
+
     private static void showCategoriesReport(int year) {
         Map<String, Object> result = EcommerceStatsService.getMostSoldCategory(em, year);
         Map.Entry<String, Integer> byProduct = (Map.Entry<String, Integer>) result.get("XCant");
         Map.Entry<String, Double> byRevenue = (Map.Entry<String, Double>) result.get("XRev");
-        
+
         System.out.println("\n======CATEGORÍA MÁS VENDIDAS======");
         System.out.printf("Categoría con más productos vendidos: %s | Cantidad de productos: %d\n",
                 byProduct.getKey(), byProduct.getValue());
         System.out.printf("Categoría con mayor facturación: %s | Facturación total: $%.2f\n",
                 byRevenue.getKey(), byRevenue.getValue());
     }
-    
+
     private static void showProductsReport(int year) {
         Map<String, Object> result = EcommerceStatsService.getMostSoldProducts(em, year);
         Map.Entry<Product, Integer> byProduct = (Map.Entry<Product, Integer>) result.get("XCant");
@@ -118,42 +117,41 @@ public class MenuApp {
         System.out.printf("Producto con mayor facturación: %s (ID: %s) | Facturación total: $%.2f\n",
                 byRevenue.getKey().getName(), byRevenue.getKey().getId(), byRevenue.getValue());
     }
-    
+
     private static void showReturnRatesReport(int year) {
         System.out.println("\n======TASA DE DEVOLUCIONES POR CATEGORÍA======");
         Map<String, Double> returnRates = EcommerceStatsService.getReturnRateByCategory(em, year);
 
         for (Map.Entry<String, Double> entry : returnRates.entrySet()) {
             System.out.printf("Categoría: %s | Tasa de devoluciones: %.2f%%\n",
-                entry.getKey(), entry.getValue()                
+                entry.getKey(), entry.getValue()
             );
         }
     }
-    
+
     private static void showLowestReturnRateCustomer(int year) {
         Map.Entry<Customer, Double> result = EcommerceStatsService.getCustomerWithLowestReturnRate(em, year);
-        
         System.out.println("\n======CLIENTE CON MENOR TASA DE DEVOLUCIONES======");
         System.out.printf("Cliente: %s (ID: %s) | Tasa de devoluciones: %.2f%%\n",
                 result.getKey().getName(), result.getKey().getId(), result.getValue());
     }
-    
+
     private static void showPaymentMethodsReport(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
-    
+
     private static void showVipCustomer(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
-    
+
     private static void showCustomerSpendingEvolution(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
-    
+
     private static void filterByCategory(int year) {
         throw new UnsupportedOperationException("Método no implementado");
     }
-    
+
     private static void cleanup() {
         throw new UnsupportedOperationException("Método no implementado");
     }

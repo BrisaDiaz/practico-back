@@ -7,16 +7,14 @@ import com.edu.frcutn.backend.ecommerce.model.Order;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
-public class OrderRepository implements SimpleRepository {
+public class OrderRepository implements SimpleRepository<Order> {
     private final EntityManager em;
 
-    
     public OrderRepository(EntityManager em) {
         this.em = em;
     }
 
-    @Override
-    public void save(Object entity) {
+    public void save(Order entity) {
         EntityTransaction transaction = em.getTransaction();
         try {
             em.getTransaction().begin();
@@ -31,7 +29,6 @@ public class OrderRepository implements SimpleRepository {
         }
     }
 
-    @Override
     public Order findById(Object id) {
         return em.find(Order.class, id);
     }
@@ -48,10 +45,9 @@ public class OrderRepository implements SimpleRepository {
             .setParameter("year", year)
             .getResultList();
     }
-    
-    @Override
-    public void delete(Object entity) {
-         EntityTransaction transaction = em.getTransaction();
+
+    public void delete(Order entity) {
+        EntityTransaction transaction = em.getTransaction();
         try {
             em.getTransaction().begin();
             em.remove(entity);
@@ -65,12 +61,12 @@ public class OrderRepository implements SimpleRepository {
         }
     };
 
-    @Override
-    public void update(Object entity) {
+    public Order update(Order entity) {
         EntityTransaction transaction = em.getTransaction();
+        Order updatedOrder = null;
         try {
             em.getTransaction().begin();
-            em.merge(entity);
+            updatedOrder = em.merge(entity);
             em.getTransaction().commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -78,6 +74,8 @@ public class OrderRepository implements SimpleRepository {
             if (transaction.isActive()) {
                 transaction.rollback();
             }
+        } finally {
+            return updatedOrder;
         }
     };
 }

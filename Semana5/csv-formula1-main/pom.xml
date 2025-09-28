@@ -21,6 +21,13 @@
     <maven.compiler.target>21</maven.compiler.target>
     <maven.compiler.release>21</maven.compiler.release>
     <junit.jupiter.version>5.10.2</junit.jupiter.version>
+    <lombok.version>1.18.30</lombok.version>
+    <opencsv.version>5.11</opencsv.version>
+    <hibernate.version>6.2.13.Final</hibernate.version>
+    <h2.version>2.2.224</h2.version>
+    <maven.compiler.plugin.version>3.11.0</maven.compiler.plugin.version>
+    <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+    <maven.exec.plugin.version>3.1.0</maven.exec.plugin.version>
   </properties>
 
   <dependencies>
@@ -35,15 +42,34 @@
     <dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.38</version>
+			<version>${lombok.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.opencsv</groupId>
 			<artifactId>opencsv</artifactId>
-			<version>5.11</version>
-    	</dependency>
-      
+			<version>${opencsv.version}</version>
+    </dependency>
+    <!-- JPA API -->
+    <dependency>
+        <groupId>jakarta.persistence</groupId>
+        <artifactId>jakarta.persistence-api</artifactId>
+        <version>3.1.0</version>
+    </dependency>
+
+    <!-- Hibernate Core -->
+    <dependency>
+        <groupId>org.hibernate.orm</groupId>
+        <artifactId>hibernate-core</artifactId>
+        <version>${hibernate.version}</version>
+    </dependency>
+
+    <!-- H2 Database -->
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <version>${h2.version}</version>
+    </dependency>
   </dependencies>
 
   <build>

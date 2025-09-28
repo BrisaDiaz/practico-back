@@ -1,53 +1,33 @@
 package edu.frc.utn.backend.util;
 
 import java.io.FileReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Map;
 
 import com.opencsv.CSVReaderHeaderAware;
 
-import edu.frc.utn.backend.model.Driver;
-import edu.frc.utn.backend.model.RaceResult;
+import edu.frc.utn.backend.entities.Driver;
+import edu.frc.utn.backend.entities.RaceResult;
+
+import edu.frc.utn.backend.services.F1StatsService;
+
+import jakarta.persistence.EntityManager;
 
 public class CsvParser {
-    private ArrayList<RaceResult> raceResults = new ArrayList<>();
-    public void caragarDatos() 
-    {
-        try (CSVReaderHeaderAware reader = new CSVReaderHeaderAware(
-                new FileReader("src\\main\\resources\\files\\results.csv"))) {
-            Map<String, String> line;
+    public static void parseRaceResults(EntityManager em){
+         Path path = Path.of("src/main/resources/files/orders.csv");
+        try {
 
-            while ((line = reader.readMap()) != null) {
-                String time = line.get("time_ms");
-                String position = line.get("position");
-                Driver driver = new Driver(
-                      line.get("driver_id"),
-                    line.get("driver_name")
-                );
-                RaceResult result = new RaceResult(Integer.parseInt(line.get("id_result")),
-                        Integer.parseInt(line.get("season")),
-                        Integer.parseInt(line.get("round")),
-                        line.get("grand_prix"),
-                        line.get("date"),
-                        driver,
-                        line.get("team"),
-                        Integer.parseInt(line.get("grid")),
-                        position != "" ? Integer.parseInt(line.get("position")): null,
-                        Integer.parseInt(line.get("laps")),
-                        time != "" ? Integer.parseInt(line.get("time_ms")) : null,
-                        Integer.parseInt(line.get("points")),
-                        line.get("status"));
-
-                this.raceResults.add(result);
-            }
-
-            reader.close();
-        } catch (Exception e) {
-            System.out.println("Error al leer el archivo: " + e.getMessage());
+            Files.lines(path)
+            .skip(1)
+            .limit(1000)
+            .map(line -> line.split(","))
+            .forEach(line -> F1StatsService.parseRaceResult(line, em));
+        } catch (IOException e) {
+            e.printStackTrace();
         }
-    }
-
-    public ArrayList<RaceResult> getRaceResults() {
-        return this.raceResults;
     }
 }

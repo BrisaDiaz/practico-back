@@ -1,5 +1,7 @@
 package com.edu.frcutn.backend.ecommerce.service;
 
+import java.util.List;
+
 import com.edu.frcutn.backend.ecommerce.model.Customer;
 import com.edu.frcutn.backend.ecommerce.repository.CustomerRepository;
 
@@ -11,6 +13,12 @@ public class CustomerService {
         CustomerRepository repository = new CustomerRepository(em);
 
         return repository.findById(customerId);
+    }
+
+    public static List<Customer> findAll(EntityManager em) {
+        CustomerRepository repository = new CustomerRepository(em);
+
+        return repository.findAll();
     }
 
     public static void save(Customer customer, EntityManager em) {

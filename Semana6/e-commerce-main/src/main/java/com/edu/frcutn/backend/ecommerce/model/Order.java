@@ -49,7 +49,7 @@ public class Order {
     public boolean isReturned() {
         return "Returned".equals(this.status);
     }
-    public boolean isComplited() {
+    public boolean isCompleted() {
         return "Completed".equals(this.status);
     }
 }

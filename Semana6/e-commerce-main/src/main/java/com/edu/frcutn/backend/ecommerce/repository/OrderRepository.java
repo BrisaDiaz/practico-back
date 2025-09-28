@@ -40,10 +40,10 @@ public class OrderRepository implements SimpleRepository<Order> {
 
     public List<Order> findByYear(int year) {
         return em.createQuery("SELECT o From Order o " +
-                    "where FUNCTION('YEAR', o.date) = :year",
-            Order.class)
-            .setParameter("year", year)
-            .getResultList();
+                "where FUNCTION('YEAR', o.date) = :year",
+                Order.class)
+                .setParameter("year", year)
+                .getResultList();
     }
 
     public void delete(Order entity) {

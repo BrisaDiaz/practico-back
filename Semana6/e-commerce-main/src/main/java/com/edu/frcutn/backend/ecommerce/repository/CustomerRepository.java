@@ -1,6 +1,9 @@
 package com.edu.frcutn.backend.ecommerce.repository;
 
+import java.util.List;
+
 import com.edu.frcutn.backend.ecommerce.model.Customer;
+import com.edu.frcutn.backend.ecommerce.model.Order;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -31,6 +34,11 @@ public class CustomerRepository implements SimpleRepository<Customer> {
         return em.find(Customer.class, id);
     }
 
+    public List<Customer> findAll() {
+        return em.createQuery("SELECT e FROM Customer e", Customer.class)
+                .getResultList();
+    }
+    
     public void delete(Customer entity) {
         EntityTransaction transaction = em.getTransaction();
         try {

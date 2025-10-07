@@ -27,7 +27,7 @@ public class App
             .createEntityManagerFactory("restaurantes")
                 .createEntityManager()) {
 
-            DbInit.run();
+            // DbInit.run();
 
             ClienteRepository clienteRepository = new ClienteRepository(em);
             ClienteService clienteService = new ClienteService(clienteRepository);

@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -48,21 +49,10 @@ public class Cliente {
     @JoinColumn(name="sucursal_id", nullable=false)
     private Sucursal sucursal;
 
-    @OneToMany(fetch = FetchType.EAGER, mappedBy = "cliente")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "plato_consumido_id", nullable=false)
     @ToString.Exclude
-    private List<PlatoConsumido> consumos;
-
-    public Double getGastoTotal() {
-        return consumos.stream().mapToDouble(PlatoConsumido::getGastoTotal).sum();
-    }
-
-    public void addConsumo(PlatoConsumido plato) {
-        if (this.consumos == null) {
-            this.consumos = new ArrayList<>();
-        }
-        this.consumos.add(plato); // Añade a la colección de Cliente (lado One)
-        plato.setCliente(this);   // Establece el FK en PlatoConsumido (lado Many)
-    }
+    private PlatoConsumido platoConsumido;
 
     @Override
     public String toString() {

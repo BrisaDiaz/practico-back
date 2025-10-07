@@ -3,8 +3,10 @@ package ar.edu.utn.frc.restaurantes.services;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import ar.edu.utn.frc.restaurantes.entities.Cliente;
+import ar.edu.utn.frc.restaurantes.entities.PlatoConsumido;
 import ar.edu.utn.frc.restaurantes.repositories.RepositoryInterface;
 
 public class ClienteService {
@@ -22,15 +24,15 @@ public class ClienteService {
         return repository.findAll();
     }
 
-    public List<Map<String, Object>> obtenerGastoTotaleDeClientes() {
+    public Map<Cliente, Double> obtenerGastoTotaleDeClientes() {
         return findAll()
                 .stream()
-                .map(c -> {
-                    Map<String, Object> partial = new HashMap<>();
-                    partial.put("cliente", c);
-                    partial.put("gastoTotal", c.getGastoTotal());
-                    return partial;
-                }).toList();
+                .collect(
+                        Collectors.toMap(
+                        c -> c,
+                        c -> c.getPlatoConsumido().getGastoTotal()
+                    )
+                );
     }
 
     public List<Map<String, Object>> obtenerConsumosDeClientes() {
@@ -40,12 +42,9 @@ public class ClienteService {
                     Map<String, Object> partial = new HashMap<>();
                     partial.put("cliente", c);
                     partial.put("sucursal", c.getSucursal().getNombre());
-                    List<String> platos = c.getConsumos()
-                    .stream()
-                    .map(p -> p.getNombre())
-                    .distinct()
-                    .toList();
-                    partial.put("platosConsumidos", platos);
+                    PlatoConsumido plato = c.getPlatoConsumido();
+
+                    partial.put("platoConsumido", plato);
                     return partial;
                 }).toList();
     }

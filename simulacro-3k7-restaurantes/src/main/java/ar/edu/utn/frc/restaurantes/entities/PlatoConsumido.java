@@ -37,18 +37,24 @@ public class PlatoConsumido {
     private Double precio;
     private Integer cantidad;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @ToString.Exclude
-    @JoinColumn(name = "cliente_id", nullable = false)
-    private Cliente cliente;
-
     public Double getGastoTotal() {
         Double total = precio * cantidad;
 
         if (cantidad > 3) {
-            return total - (0.1*total);
+            return total - (0.1 * total);
         }
         return total;
     }
-
+    
+    @Override
+    public String toString() {
+        return String.format(
+            "- Nombre del plato: %s\n- Categoría: %s\n- Precio Unitario: $%.2f\n- Cantidad consumida: %d\n- Gasto Total (con desc.): $%.2f",
+            nombre, 
+            categoria, 
+            precio, 
+            cantidad, 
+            getGastoTotal()
+        );
+    }
 }

@@ -50,6 +50,16 @@ public class CsvParser {
                     sucursalesMap.put(sucursal.getNombre(), sucursal);
                 }
 
+                PlatoConsumido consumo = PlatoConsumido.builder()
+                .id(null)
+                .nombre(campos[5])
+                .categoria(CategoriaPlatoEnum.fromString(campos[6]))
+                .precio(Double.parseDouble(campos[7]))
+                .cantidad(Integer.parseInt(campos[8]))
+                .build();
+
+                consumoService.save(consumo);
+
                 Cliente cliente = clientesMap.get(campos[0]);
 
                 if (cliente == null) {
@@ -61,23 +71,11 @@ public class CsvParser {
                             .telefono(campos[3])
                             .direccion(campos[4])
                             .sucursal(sucursal)
-                            .consumos(new ArrayList<>())
+                            .platoConsumido(consumo)
                             .build();
                     clienteService.save(cliente);
                     clientesMap.put(campos[0], cliente);
                 }
-
-                PlatoConsumido consumo = PlatoConsumido.builder()
-                .id(null)
-                .nombre(campos[5])
-                .categoria(CategoriaPlatoEnum.fromString(campos[6]))
-                .precio(Double.parseDouble(campos[7]))
-                .cantidad(Integer.parseInt(campos[8]))
-                .build();
-
-                cliente.addConsumo(consumo);
-
-                consumoService.save(consumo);
 
             });
         } catch (Exception e) {

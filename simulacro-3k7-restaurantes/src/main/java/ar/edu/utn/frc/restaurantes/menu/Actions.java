@@ -5,6 +5,7 @@ import java.util.Map;
 
 import ar.edu.utn.frc.restaurantes.context.ApplicationContext;
 import ar.edu.utn.frc.restaurantes.entities.Cliente;
+import ar.edu.utn.frc.restaurantes.entities.PlatoConsumido;
 import ar.edu.utn.frc.restaurantes.services.ClienteService;
 
 public class Actions {
@@ -22,14 +23,12 @@ public class Actions {
         for (Map<String, Object> map : resultado) {
             Cliente cliente = (Cliente) map.get("cliente");
             String sucursal = (String) map.get("sucursal");
-            List<String> platosConsumidos = (List<String>) map.get("platosConsumidos");
+            PlatoConsumido platoConsumido = (PlatoConsumido) map.get("platoConsumido");
             System.out.println("INFORMACIÓN DEL CLIENTE:");
             System.out.println(cliente);
             System.out.println("SUCURSAL: " + sucursal);
-            System.out.println("PLATOS CONSUMIDOS:");
-            for (Object plato : platosConsumidos) {
-                System.out.println("- " + plato);
-            }
+            System.out.println("PLATO CONSUMIDO:");
+            System.out.println(platoConsumido);
             System.out.println("--------------------------------------------------");
         }
 
@@ -38,10 +37,10 @@ public class Actions {
     public void mostrarGastoTotalDeClientes(ApplicationContext ctx) {
         ClienteService clienteService = getClientService(ctx);
 
-        List<Map<String, Object>> resultado = clienteService.obtenerGastoTotaleDeClientes();
-        for (Map<String, Object> map : resultado) {
-            Cliente cliente = (Cliente) map.get("cliente");
-            Double gastoTotal = (Double) map.get("gastoTotal");
+        Map<Cliente, Double> resultado = clienteService.obtenerGastoTotaleDeClientes();
+        for (Map.Entry<Cliente, Double> entry : resultado.entrySet()) {
+            Cliente cliente = (Cliente) entry.getKey();
+            Double gastoTotal = (Double) entry.getValue();
             System.out.println("INFORMACIÓN DEL CLIENTE:");
             System.out.println(cliente);
             System.out.println("GASTO TOTAL: $" + gastoTotal);

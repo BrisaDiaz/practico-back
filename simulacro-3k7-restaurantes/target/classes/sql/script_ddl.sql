@@ -15,9 +15,12 @@ CREATE TABLE cliente (
     telefono VARCHAR(30),
     direccion VARCHAR(200),
     sucursal_id INT NOT NULL,
+    plato_consumido_id INT NOT NULL,
     CONSTRAINT fk_cliente_sucursal
     FOREIGN KEY (sucursal_id)
-    REFERENCES sucursal(id)
+    REFERENCES sucursal(id),
+    CONSTRAINT fk_cliente_plato FOREIGN KEY (plato_consumido_id)
+    REFERENCES plato_consumido(id)
 );
 
 CREATE TABLE plato_consumido (
@@ -25,9 +28,5 @@ CREATE TABLE plato_consumido (
     nombre VARCHAR(100) NOT NULL,
     categoria VARCHAR(50) NOT NULL,
     precio DECIMAL(10,2) NOT NULL,
-    cantidad INT NOT NULL CHECK (cantidad > 0),
-    cliente_id INT NOT NULL,
-    CONSTRAINT fk_plato_cliente
-    FOREIGN KEY (cliente_id)
-    REFERENCES cliente(id)
+    cantidad INT NOT NULL CHECK (cantidad > 0)
 );

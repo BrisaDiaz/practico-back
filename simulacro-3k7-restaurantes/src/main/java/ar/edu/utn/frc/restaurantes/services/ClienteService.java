@@ -1,22 +1,16 @@
 package ar.edu.utn.frc.restaurantes.services;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import ar.edu.utn.frc.restaurantes.entities.Cliente;
-import ar.edu.utn.frc.restaurantes.entities.Sucursal;
-import ar.edu.utn.frc.restaurantes.repositories.ClienteRepository;
 import ar.edu.utn.frc.restaurantes.repositories.RepositoryInterface;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EntityManager;
 
 public class ClienteService {
-    private final RepositoryInterface repository;
+    private final RepositoryInterface<Cliente> repository;
 
-    public ClienteService(RepositoryInterface repository) {
+    public ClienteService(RepositoryInterface<Cliente> repository) {
         this.repository = repository;
     }
 

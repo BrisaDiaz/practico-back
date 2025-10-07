@@ -3,8 +3,6 @@ package ar.edu.utn.frc.restaurantes.repositories;
 import java.util.List;
 
 import ar.edu.utn.frc.restaurantes.entities.Sucursal;
-import ar.edu.utn.frc.restaurantes.entities.Sucursal;
-import ar.edu.utn.frc.restaurantes.entities.Sucursal;
 import jakarta.persistence.EntityManager;
 
 public class SucursalRepository implements RepositoryInterface<Sucursal>{

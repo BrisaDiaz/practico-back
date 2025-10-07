@@ -1,21 +1,19 @@
 package ar.edu.utn.frc.restaurantes.services;
 
-import ar.edu.utn.frc.restaurantes.entities.CategoriaPlatoEnum;
-import ar.edu.utn.frc.restaurantes.entities.Cliente;
+import java.util.List;
 import ar.edu.utn.frc.restaurantes.entities.PlatoConsumido;
-import ar.edu.utn.frc.restaurantes.entities.Sucursal;
-import ar.edu.utn.frc.restaurantes.repositories.PlatoConsumidoRepository;
 import ar.edu.utn.frc.restaurantes.repositories.RepositoryInterface;
-import jakarta.persistence.EntityManager;
 
 public class PlatoConsumidoService {
-        private final RepositoryInterface repository;
+        private final RepositoryInterface<PlatoConsumido> repository;
 
-        public PlatoConsumidoService(RepositoryInterface repository) {
+        public PlatoConsumidoService(RepositoryInterface<PlatoConsumido> repository) {
                 this.repository = repository;
         }
-
         public void save(PlatoConsumido platoConsumido) {
                 repository.save(platoConsumido);
+        }
+        public List<PlatoConsumido> findAll() {
+        return repository.findAll();
         }
 }

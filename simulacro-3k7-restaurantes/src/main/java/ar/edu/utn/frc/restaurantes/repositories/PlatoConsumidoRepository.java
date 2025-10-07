@@ -33,7 +33,6 @@ public class PlatoConsumidoRepository implements RepositoryInterface<PlatoConsum
                 .getResultList();
     }
 
-
     public PlatoConsumido update(PlatoConsumido consumo) {
         try {
             em.getTransaction().begin();

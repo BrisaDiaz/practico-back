@@ -3,7 +3,9 @@ package ar.edu.utn.frc.restaurantes;
 import java.util.List;
 
 import ar.edu.utn.frc.restaurantes.context.ApplicationContext;
+import ar.edu.utn.frc.restaurantes.infra.DbInit;
 import ar.edu.utn.frc.restaurantes.menu.Actions;
+
 import ar.edu.utn.frc.restaurantes.menu.Menu;
 import ar.edu.utn.frc.restaurantes.menu.MenuOption;
 import ar.edu.utn.frc.restaurantes.repositories.ClienteRepository;
@@ -23,7 +25,9 @@ public class App
         var ctx = ApplicationContext.getInstance();
         try(EntityManager em = Persistence
             .createEntityManagerFactory("restaurantes")
-            .createEntityManager()) {
+                .createEntityManager()) {
+
+            DbInit.run();
 
             ClienteRepository clienteRepository = new ClienteRepository(em);
             ClienteService clienteService = new ClienteService(clienteRepository);

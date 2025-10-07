@@ -44,7 +44,6 @@ public class CsvParser {
                     .id(null)
                     .nombre(campos[9])
                     .clientes(new ArrayList<>())
-                    .consumos(new ArrayList<>())
                     .build();
 
                     sucursalService.save(sucursal);
@@ -64,7 +63,6 @@ public class CsvParser {
                             .sucursal(sucursal)
                             .consumos(new ArrayList<>())
                             .build();
-
                     clienteService.save(cliente);
                     clientesMap.put(campos[0], cliente);
                 }
@@ -75,9 +73,9 @@ public class CsvParser {
                 .categoria(CategoriaPlatoEnum.fromString(campos[6]))
                 .precio(Double.parseDouble(campos[7]))
                 .cantidad(Integer.parseInt(campos[8]))
-                .cliente(cliente)
-                .sucursal(sucursal)
                 .build();
+
+                cliente.addConsumo(consumo);
 
                 consumoService.save(consumo);
 

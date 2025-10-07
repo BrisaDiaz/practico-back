@@ -1,4 +1,3 @@
-```
 DROP TABLE IF EXISTS plato_consumido;
 DROP TABLE IF EXISTS cliente;
 DROP TABLE IF EXISTS sucursal;
@@ -17,8 +16,8 @@ CREATE TABLE cliente (
     direccion VARCHAR(200),
     sucursal_id INT NOT NULL,
     CONSTRAINT fk_cliente_sucursal
-        FOREIGN KEY (sucursal_id)
-        REFERENCES sucursal(id)
+    FOREIGN KEY (sucursal_id)
+    REFERENCES sucursal(id)
 );
 
 CREATE TABLE plato_consumido (
@@ -29,7 +28,6 @@ CREATE TABLE plato_consumido (
     cantidad INT NOT NULL CHECK (cantidad > 0),
     cliente_id INT NOT NULL,
     CONSTRAINT fk_plato_cliente
-        FOREIGN KEY (cliente_id)
-        REFERENCES cliente(id)
+    FOREIGN KEY (cliente_id)
+    REFERENCES cliente(id)
 );
-```

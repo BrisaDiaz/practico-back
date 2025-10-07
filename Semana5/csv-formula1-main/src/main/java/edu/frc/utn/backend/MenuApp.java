@@ -8,8 +8,11 @@ import jakarta.persistence.Persistence;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import edu.frc.utn.backend.entities.Driver;
+import edu.frc.utn.backend.util.FileWriter;
 
 public class MenuApp 
 {
@@ -79,6 +82,7 @@ public class MenuApp
     }
 
     private static void showTop5DriversByPoints(Integer year) {
+        String FILE_PATH = String.format("src/main/resources/files/top5_drivers_%d.csv", year);
         List<Map<String, Object>> results = F1StatsService.getTop5DriversByPoints(em, year);
         System.out.println("===========TOP 5 PILOTOS CON MÁS PUNTOS===========");
         for (int i = 1; i <= results.size(); i++) {
@@ -87,6 +91,19 @@ public class MenuApp
             System.out.format("Piloto: %s (ID: %d) | Puntos totales: %d",
                     driver.getName(), driver.getId(), totalPoints);
         }
+        // 3. Transformación de los datos a una lista de líneas CSV (Strings)
+        List<String> csvLines = Stream.concat(
+                    Stream.of("driver_id,driver_name,total_points"), // Encabezado
+                    results.stream().map(entry ->
+                        {
+                            Driver driver = (Driver) entry.get("driver");
+                            Integer totalPoints = (Integer) entry.get("totalPoints");
+                            return String.format("%s,%s,%d", driver.getId(), driver.getName(), totalPoints);
+                        })
+                    ).collect(Collectors.toList());
+
+        // --- Lógica de I/O: Delegada al método genérico ---
+        FileWriter.writeLinesToFile(csvLines, FILE_PATH);
     }
 
     private static void showTopTeamByPoints(Integer year) {

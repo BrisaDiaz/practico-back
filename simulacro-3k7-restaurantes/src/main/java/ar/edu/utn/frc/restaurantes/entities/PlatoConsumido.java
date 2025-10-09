@@ -1,6 +1,7 @@
 package ar.edu.utn.frc.restaurantes.entities;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,19 +34,26 @@ public class PlatoConsumido {
     private String nombre;
     @Column(nullable = false, length = 50)
     private CategoriaPlatoEnum categoria;
-    @Column(nullable = false)
-    private Double precio;
+    @Column(nullable = false, precision = 10, scale = 2) 
+    private BigDecimal precio;
     private Integer cantidad;
 
-    public Double getGastoTotal() {
-        Double total = precio * cantidad;
+    public BigDecimal getGastoTotal() {
+        BigDecimal cantidadBd = new BigDecimal(this.cantidad);
 
-        if (cantidad > 3) {
-            return total - (0.1 * total);
+        BigDecimal total = this.precio.multiply(cantidadBd);
+
+        if (this.cantidad > 3) {
+            BigDecimal factorDescuento = new BigDecimal("0.10");
+
+            BigDecimal montoDescuento = total.multiply(factorDescuento);
+
+            total = total.subtract(montoDescuento);
         }
-        return total;
+
+        return total.setScale(2, RoundingMode.HALF_UP);
     }
-    
+
     @Override
     public String toString() {
         return String.format(

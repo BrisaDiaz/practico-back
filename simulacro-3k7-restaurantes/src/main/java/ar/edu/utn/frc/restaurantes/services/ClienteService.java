@@ -1,5 +1,6 @@
 package ar.edu.utn.frc.restaurantes.services;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,7 @@ public class ClienteService {
         return repository.findAll();
     }
 
-    public Map<Cliente, Double> obtenerGastoTotaleDeClientes() {
+    public Map<Cliente, BigDecimal> obtenerGastoTotaleDeClientes() {
         return findAll()
                 .stream()
                 .collect(

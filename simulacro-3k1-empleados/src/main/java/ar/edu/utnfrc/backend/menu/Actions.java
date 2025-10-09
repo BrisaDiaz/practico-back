@@ -41,7 +41,7 @@ public class Actions {
         Map<String, Double> result = getEmpleadoService(ctx).obtenerSalarioFinalEmpleados();
 
         for (Map.Entry<String, Double> entry : result.entrySet()) {
-            System.out.println("- Empleado: " + entry.getKey() + "| Salario: $" + entry.getValue());
+            System.out.println("- Empleado: " + entry.getKey() + " | Salario: $" + entry.getValue());
         }
     }
 }

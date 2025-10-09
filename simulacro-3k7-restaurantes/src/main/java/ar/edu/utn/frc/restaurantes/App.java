@@ -1,5 +1,7 @@
 package ar.edu.utn.frc.restaurantes;
 
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 import ar.edu.utn.frc.restaurantes.context.ApplicationContext;
@@ -22,12 +24,16 @@ public class App
 {
     public static void main( String[] args )
     {
+        try {
+            DbInit.run();
+        } catch (SQLException | IOException e) {
+            e.printStackTrace();
+        }
+
         var ctx = ApplicationContext.getInstance();
         try(EntityManager em = Persistence
             .createEntityManagerFactory("restaurantes")
                 .createEntityManager()) {
-
-            // DbInit.run();
 
             ClienteRepository clienteRepository = new ClienteRepository(em);
             ClienteService clienteService = new ClienteService(clienteRepository);
@@ -38,7 +44,6 @@ public class App
             PlatoConsumidoRepository consumoRepository = new PlatoConsumidoRepository(em);
             PlatoConsumidoService consumoService = new PlatoConsumidoService(consumoRepository);
 
-
             ctx.put("clienteService", clienteService);
             ctx.put("sucursalService", sucursalService);
             ctx.put("consumoService", consumoService);
@@ -46,11 +51,11 @@ public class App
             CsvParser.parseConsumos(ctx);
             Actions actions = new Actions();
             List<MenuOption> opciones = List.of(
-                    new MenuOption(1, 
-                            "Listar todos los clientes con la sucursal a la que pertenecen y los platos consumidos.", 
+                    new MenuOption(1,
+                            "Listar todos los clientes con la sucursal a la que pertenecen y los platos consumidos.",
                             actions::listarConsumosDeClientes),
-                    new MenuOption(2, 
-                            "Mostrar el gasto total de cada cliente.", 
+                    new MenuOption(2,
+                            "Mostrar el gasto total de cada cliente.",
                             actions::mostrarGastoTotalDeClientes)
             );
             new Menu("========MENÚ DE OPCIONES========", opciones).run(ctx);

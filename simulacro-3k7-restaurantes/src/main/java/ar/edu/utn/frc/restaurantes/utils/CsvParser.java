@@ -1,5 +1,6 @@
 package ar.edu.utn.frc.restaurantes.utils;
 
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -54,7 +55,7 @@ public class CsvParser {
                 .id(null)
                 .nombre(campos[5])
                 .categoria(CategoriaPlatoEnum.fromString(campos[6]))
-                .precio(Double.parseDouble(campos[7]))
+                .precio(new BigDecimal(campos[7]))
                 .cantidad(Integer.parseInt(campos[8]))
                 .build();
 

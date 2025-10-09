@@ -29,7 +29,7 @@ public class Empleado {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(nullable=false)
+    @Column(nullable=false, length=100)
     private String nombre;
 
     @Column(nullable=false)
@@ -61,10 +61,7 @@ public class Empleado {
 
     @Override
     public String toString() {
-        return String.format("- Nombre: %s\n- Edad: %d\n- Fecha de ingreso: %s\n- Salario: %s\n- Emplado fijo: %s\n" + //
-            "- Departamento: %s\n- Puesto: %s",
-            nombre, edad, fechaIngreso, calcularSalarioFinal(), empleadoFijo ? "SI" : "NO",
-            getDepartamento() != null ? getDepartamento().getNombre() : "[Error al Cargar]",
-            getPuesto() != null ? getPuesto().getNombre() : "[Error al Cargar]");
+        return String.format("- Nombre: %s\n- Edad: %d\n- Fecha de ingreso: %s\n- Salario: %s\n- Emplado fijo: %s",
+            nombre, edad, fechaIngreso, calcularSalarioFinal(), empleadoFijo ? "SI" : "NO");
     }
 }

@@ -1,5 +1,6 @@
 package ar.edu.utn.frc.restaurantes.menu;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -37,10 +38,10 @@ public class Actions {
     public void mostrarGastoTotalDeClientes(ApplicationContext ctx) {
         ClienteService clienteService = getClientService(ctx);
 
-        Map<Cliente, Double> resultado = clienteService.obtenerGastoTotaleDeClientes();
-        for (Map.Entry<Cliente, Double> entry : resultado.entrySet()) {
+        Map<Cliente, BigDecimal> resultado = clienteService.obtenerGastoTotaleDeClientes();
+        for (Map.Entry<Cliente, BigDecimal> entry : resultado.entrySet()) {
             Cliente cliente = (Cliente) entry.getKey();
-            Double gastoTotal = (Double) entry.getValue();
+            BigDecimal gastoTotal = (BigDecimal) entry.getValue();
             System.out.println("INFORMACIÓN DEL CLIENTE:");
             System.out.println(cliente);
             System.out.println("GASTO TOTAL: $" + gastoTotal);
